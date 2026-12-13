@@ -1,0 +1,270 @@
+---
+import Building from "../Building.astro";
+import "../style.css";
+const services = [
+  [
+    "Building construction & renovations",
+    "We build, renovate and repair homes and public facilities. Our work includes bricklaying, tiling, glazing and waterproofing.",
+    "What would you like to build, renovate or repair?",
+  ],
+  [
+    "Civil works & stormwater",
+    "We undertake civil works, manage stormwater and maintain roads. Our experience includes kerb laying and paving.",
+    "Describe the site and any drainage or road issues.",
+  ],
+  [
+    "Electrical & plumbing",
+    "We install and maintain electrical systems, repair faulty lighting and carry out plumbing work.",
+    "Which systems need installation or maintenance?",
+  ],
+  [
+    "Carpentry & joinery",
+    "We provide carpentry and joinery for construction, repairs and renovations.",
+    "What needs to be made, fitted or repaired?",
+  ],
+  [
+    "Property maintenance & fencing",
+    "We handle general maintenance, handyman tasks and fencing for private and public clients.",
+    "List the repairs or fencing work you need.",
+  ],
+];
+---
+
+<!doctype html>
+<html lang="en-ZA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>KCMC | K. Chakane Maintenance &amp; Construction</title>
+    <meta
+      name="description"
+      content="Meet KCMC, explore construction services and prepare a brief for your building project."
+    />
+  </head>
+  <body id="top">
+    <header>
+      <nav class="wrap">
+        <a class="brand" href="#top">
+          <img src="/logo.png" width="68" height="52" alt="" />
+          KCMC
+        </a>
+        <div class="links">
+          <a href="#about">Who we are</a>
+          <a href="#services">Services</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="button" href="#brief">
+          Start a project ↗
+        </a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="wrap intro">
+          <div class="copy">
+            <small>Soweto · Established 1999</small>
+            <h1>
+              From plans
+              <br />
+              to <em>reality.</em>
+            </h1>
+            <p>
+              K. Chakane Maintenance &amp; Construction builds, renovates and
+              maintains homes, public facilities and infrastructure across South
+              Africa.
+            </p>
+            <a class="button" href="#services">
+              Explore services ↓
+            </a>
+          </div>
+          <div class="drawing">
+            <Building />
+          </div>
+        </div>
+      </section>
+      <section id="about">
+        <div class="wrap row">
+          <div>
+            <small>Who we are</small>
+            <h2>Meet KCMC</h2>
+          </div>
+          <p>
+            The late Mr. Kgomotso Chakane founded K. Chakane Maintenance &amp;
+            Construction cc in Soweto in December 1999. Today, director Mrs.
+            Anna Chakane leads the Gauteng team, taking on projects directly and
+            as a subcontractor for construction firms and government
+            departments.
+          </p>
+        </div>
+        <div class="wrap photos">
+          <img src="/014.webp" alt="KCMC team in work uniforms" />
+          <img src="/002.webp" alt="Concrete and reinforcement on site" />
+          <img src="/001.webp" alt="Crew working below street level" />
+        </div>
+      </section>
+      <section class="wrap" id="services">
+        <small>What we do</small>
+        <h2>Construction services</h2>
+        {services.map(([name, desc], i) => (
+          <details open={i === 0}>
+            <summary>
+              <b>0{i + 1}</b>
+              {name}
+            </summary>
+            <p>{desc}</p>
+            <a href="#brief" data-index={i}>
+              Plan this work ↗
+            </a>
+          </details>
+        ))}
+      </section>
+      <section id="projects" class="wrap">
+        <small>Selected projects</small>
+        <h2>Our work</h2>
+        {[
+          ["2013", "Bryanston", "Renovations for a private client"],
+          [
+            "2011",
+            "Natalspruit Hospital",
+            "Power supply installation for the water tower",
+          ],
+          [
+            "2009–10",
+            "Vilakazi Precinct, Soweto",
+            "Precinct upgrade with Bophelong Construction",
+          ],
+          ["2009", "City of Johannesburg", "Sports centre renovations"],
+          [
+            "2008",
+            "Johannesburg Hospital",
+            "Waterproofing at Workshop Substation 6",
+          ],
+        ].map(([year, title, work]) => (
+          <article>
+            <time>{year}</time>
+            <strong>{title}</strong>
+            <span>{work}</span>
+          </article>
+        ))}
+      </section>
+      <section id="brief">
+        <div class="wrap row">
+          <div>
+            <small>Start a project</small>
+            <h2>
+              Prepare your
+              <br />
+              project brief
+            </h2>
+            <p>
+              Download a summary or open an email draft to send your project
+              details to KCMC.
+            </p>
+          </div>
+          <form>
+            <label>
+              Service
+              <select>
+                {services.map(([name, , question]) => (
+                  <option data-question={question}>{name}</option>
+                ))}
+              </select>
+            </label>
+            <label>
+              Site location
+              <input required placeholder="Town or suburb" />
+            </label>
+            <label>
+              Project details
+              <textarea
+                required
+                rows="4"
+                placeholder={services[0][2]}
+              ></textarea>
+            </label>
+            <button class="button">Download brief ↓</button>
+            <button class="button mail" type="submit">
+              Email KCMC ↗
+            </button>
+            <output aria-live="polite"></output>
+          </form>
+        </div>
+      </section>
+      <section id="contact">
+        <div class="wrap row">
+          <div>
+            <small>Contact KCMC</small>
+            <h2>Get in touch</h2>
+            <p>
+              8125 Ngakane Street, Orlando West,
+              <br />
+              Soweto, 1804, South Africa
+            </p>
+          </div>
+          <address>
+            <a href="mailto:chakaneanna@gmail.com">chakaneanna@gmail.com</a>
+            <a href="tel:+27115361249">011 536 1249</a>
+            <a href="tel:+27832484847">083 248 4847</a>
+            <a href="tel:+27792680842">079 268 0842</a>
+          </address>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      © 2026 KCMC · Reg. 1999/067314/23 · CIDB 104700{" "}
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <script>
+      const form = document.querySelector("form")!,
+        select = form.querySelector("select")!,
+        notes = form.querySelector("textarea")!;
+      function update() {
+        notes.placeholder = select.selectedOptions[0].dataset.question!;
+      }
+      select.onchange = update;
+      document.querySelectorAll<HTMLAnchorElement>("[data-index]").forEach(
+        (a) =>
+          (a.onclick = () => {
+            select.selectedIndex = Number(a.dataset.index);
+            update();
+          }),
+      );
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const body =
+          "Service: " +
+          select.value +
+          "\nSite: " +
+          form.querySelector("input")!.value +
+          "\nDetails: " +
+          notes.value;
+        if (e.submitter?.classList.contains("mail")) {
+          location.href =
+            "mailto:chakaneanna@gmail.com?subject=Project%20enquiry&body=" +
+            encodeURIComponent(body);
+          return;
+        }
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(
+          new Blob(
+            [
+              "KCMC project brief\nService: " +
+                select.value +
+                "\nSite: " +
+                form.querySelector("input")!.value +
+                "\nDetails: " +
+                notes.value,
+            ],
+            { type: "text/plain" },
+          ),
+        );
+        link.download = "KCMC-project-brief.txt";
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 3000);
+        form.querySelector("output")!.textContent =
+          "Download started. Share the file directly with KCMC.";
+      });
+    </script>
+  </body>
+</html>

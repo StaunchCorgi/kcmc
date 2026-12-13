@@ -1,0 +1,78 @@
+---
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+---
+
+<svg viewBox="0 0 760 620" fill="none" stroke="currentColor" aria-hidden="true">
+  <defs>
+    <pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+      <path d="M36 0H0V36" opacity=".15" />
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5L5 0" opacity=".5" />
+    </pattern>
+    <g id="bay">
+      <rect width="68" height="65" fill="#d9ebff" />
+      <path d="M0 0H68V10H12V65H0Z" fill="#81b4fa" />
+      <path d="M12 65V10H68V16H18V65" fill="#185ac4" />
+      <path d="M18 16H68V65H18Z" fill="url(#hatch)" />
+      <path d="M0 65V56H68V65Z" fill="white" />
+      <path d="M18 55V36H68M18 41H68M43 36V56" />
+    </g>
+    <g id="floor">
+      {range(5).map((i) => (
+        <use href="#bay" x={68 * i} />
+      ))}
+      <path d="M0 0H340V7H0Z" fill="white" />
+    </g>
+    <g id="wall">
+      {range(8).map((i) => (
+        <use href="#floor" y={65 * i} />
+      ))}
+      {range(6).map((i) => (
+        <path
+          transform={"translate(" + i * 68 + " 0)"}
+          d="M0 0V-37H8V0M2-37V-51M6-37V-48"
+        />
+      ))}
+      <path d="M0-20H340M0-15H340" />
+    </g>
+  </defs>
+  <rect width="760" height="620" fill="url(#grid)" stroke="none" />
+  <g opacity=".55" stroke-width=".8" stroke-dasharray="9 4 2 4">
+    <path d="M0 84H760M0 236H760M0 362H760M108 0V620M410 0V620M690 0V620" />
+  </g>
+  {[108, 410, 690].map((x) => (
+    <circle cx={x} cy="236" r="11" />
+  ))}
+  <g stroke-width="1.6">
+    <path d="M540 460V84L552 15L564 84V460M540 84H564M552 15L86 120M552 15L718 120M552 15L325 120" />
+    {range(16).map((i) => (
+      <path
+        transform={"translate(540 " + (84 + i * 24) + ")"}
+        d="M0 0H24L0 24H24L0 0"
+      />
+    ))}
+    <path d="M75 120H732V140H75Z" fill="white" />
+    {range(32).map((i) => (
+      <path
+        transform={"translate(" + (75 + i * 20) + " 120)"}
+        d="M0 20L10 0L20 20Z"
+      />
+    ))}
+    <path d="M681 140H730V170H681Z M513 143H540V174H513Z" fill="#96c5ff" />
+    <path d="M181 140V246L187 258L193 246V140M187 258q9 12-4 11" />
+  </g>
+  <g transform="translate(410 236)">
+    <use href="#wall" transform="matrix(-.9 .35 0 1 0 0)" />
+    <use href="#wall" transform="matrix(.84 .44 0 1 0 0)" />
+    <path d="M0 0L286 150V600H0Z" fill="#0644b3" opacity=".31" />
+  </g>
+  <g transform="translate(182 475)">
+    <use href="#wall" transform="matrix(-.76 .29 0 .88 0 0)" />
+    <use href="#wall" transform="matrix(.9 .48 0 .88 0 0)" />
+  </g>
+  <path
+    d="M18 388L760 100M82 64L760 419M410 147V620M104 220V620M696 260V620"
+    stroke-width=".7"
+  />
+</svg>
